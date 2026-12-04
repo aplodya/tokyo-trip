@@ -2,148 +2,165 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e2a5a">
 <title>Tokyo ธ.ค. 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;700&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday travel, friendly and clear for a group of friends
-   IDEA a Tokyo rail line map: each day is a station on one coloured line
-   PICTURE a skyline band with Fuji, and the day line as tappable stations
-   COLOUR white / night ground, vermilion torii red leads, pine green support, mustard for warnings
-   TYPE Anuphan display + Noto Sans Thai text
-   LAYOUT band with title + day line on top, then the day's stop list with hanging times; budget and tips as views */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#16130f,#f2efe9);--mut:light-dark(#5d5850,#aaa39a);--line:light-dark(#e6e1d9,#2c2a27);--card:light-dark(#faf8f4,#1b1a18);--red:light-dark(#d93a24,#ff6a52);--pine:light-dark(#1f5c4a,#5fbf9d);--warn:light-dark(#fff3cc,#3a3010);--warnink:light-dark(#6b4e00,#ffd968)}
+/* VOICE everyday travel companion for a group of friends, read on phones while moving
+   IDEA Tokyo station signage: each day is a metro line, stations get line-number badges, exits are yellow exit signs
+   PICTURE the day line selector and the line-badged stop list itself
+   COLOUR indigo ink (ai-iro), cool white ground, Tokyo Metro line colours per day, signage yellow for exits
+   TYPE Prompt for headings and times, Noto Sans Thai for text
+   LAYOUT indigo header with countdown, day chips, timeline cards, fixed bottom tab bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f4f8,#0e1322);--card:light-dark(#ffffff,#182036);--ink:light-dark(#141a33,#eef1f8);--mut:light-dark(#5b6382,#a3abc4);--line:light-dark(#e1e5ee,#283152);
+--ai:light-dark(#1e2a5a,#1a2550);--aiInk:#ffffff;--exit:#ffd400;--exitInk:#1a1a1a;--warn:light-dark(#fff6d6,#3a3214);--warnInk:light-dark(#6a4d00,#ffe08a);--food:light-dark(#d9480f,#ff8a50)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Anuphan,"Noto Sans Thai",sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
-a{color:var(--red)}
-.wrap{max-width:820px;margin:0 auto;padding:0 max(16px,4vw)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Thai",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,.pf{font-family:Prompt,"Noto Sans Thai",sans-serif;margin:0;line-height:1.2}
+a{color:inherit}
+button{font:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid #4d7cff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:var(--red);color:#fff;padding-top:env(safe-area-inset-top,0px)}
-.hero .wrap{padding-top:28px;padding-bottom:4px}
-.hero h1{font-size:clamp(32px,8vw,46px);color:#fff}
-.hero p{margin:6px 0 0;font-size:15px;color:#fff;opacity:.9}
-.hero svg{display:block;width:100%;height:72px;margin-top:10px}
+.hd{background:var(--ai);color:var(--aiInk);padding-top:env(safe-area-inset-top,0px)}
+.hd .wrap{padding-top:22px;padding-bottom:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hd h1{font-size:clamp(28px,7vw,36px);font-weight:700;letter-spacing:-.01em}
+.hd p{margin:4px 0 0;font-size:14.5px;opacity:.85}
+.cd-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 14px;text-align:right}
+.cd-pill b{display:block;font-family:Prompt,sans-serif;font-size:24px;line-height:1.1}
+.cd-pill small{font-size:13px;opacity:.85}
 </style>
-<header class="hero">
-<div class="wrap">
-<h1>Tokyo ธันวาคม 2026</h1>
-<p>11–16 ธ.ค. · 6 วัน 5 คืน · ฟูจิ · GALA Yuzawa · โยโกฮาม่า</p>
-</div>
-<svg viewBox="0 0 800 72" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<path d="M520 72 L610 14 Q620 7 630 14 L720 72Z" fill="#b52c19"/>
-<path d="M610 14 Q620 7 630 14 L646 25 L636 22 L626 29 L616 22 L604 28Z" fill="#fff"/>
-<g fill="#a92a17"><rect x="0" y="56" width="800" height="16"/><rect x="30" y="38" width="30" height="34"/><rect x="66" y="46" width="22" height="26"/><rect x="96" y="28" width="16" height="44"/><path d="M200 72 L205 4 L210 72Z"/><rect x="230" y="40" width="40" height="32"/><rect x="290" y="48" width="56" height="24"/><rect x="380" y="36" width="24" height="36"/><rect x="760" y="44" width="30" height="28"/></g>
-<g fill="#8e2010"><rect x="120" y="46" width="60" height="26"/><path d="M430 72 l14-34 l14 34z"/><rect x="470" y="50" width="40" height="22"/><rect x="730" y="54" width="40" height="18"/></g>
-</svg>
-</header>
+<header class="hd"><div class="wrap">
+<div><h1>เที่ยวโตเกียว</h1><p>11–16 ธันวาคม 2026 · 6 วัน 5 คืน</p></div>
+<div class="cd-pill" id="count"></div>
+</div></header>
 
 <style>
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 6px 16px -14px rgba(0,0,0,.5)}
-.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:10px 0}
-.tabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:9px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px}
-.tabs a[aria-current]{background:var(--red);color:#fff}
-.tabs a:focus-visible,.st:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.rail{display:flex;padding:0 0 10px}
-.rail[hidden]{display:none}
-.st{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mut);font-size:12.5px;position:relative;min-height:52px;border-radius:8px}
-.st::before{content:"";position:absolute;top:10px;left:0;right:0;height:4px;background:var(--c)}
-.st:first-child::before{left:50%}.st:last-child::before{right:50%}
-.st i{position:relative;width:24px;height:24px;border-radius:50%;background:var(--bg);border:4px solid var(--c);display:block;transition:transform .2s}
-.st b{font-family:Anuphan,sans-serif;font-size:15px;color:var(--ink);line-height:1}
-.st[aria-current] i{background:var(--c);transform:scale(1.15)}
-.st[aria-current] b,.st[aria-current] span{color:var(--c)}
+.days{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.days[hidden]{display:none}
+.days nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 16px;max-width:720px;margin:0 auto;scroll-snap-type:x proximity}
+.days nav::-webkit-scrollbar{display:none}
+.dc{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);text-decoration:none;color:var(--ink);min-height:48px}
+.dc i{width:32px;height:32px;border-radius:50%;border:4px solid var(--c);display:grid;place-items:center;font-style:normal;font-family:Prompt,sans-serif;font-weight:600;font-size:14px;background:var(--card);color:var(--ink)}
+.dc span{display:flex;flex-direction:column;line-height:1.2}
+.dc b{font-weight:600;font-size:14.5px}
+.dc small{font-size:12.5px;color:var(--mut)}
+.dc[aria-current]{background:var(--c);border-color:var(--c);color:#fff}
+.dc[aria-current] i{background:#fff;color:#141a33;border-color:#fff}
+.dc[aria-current] small{color:rgba(255,255,255,.85)}
 </style>
-<div class="top"><div class="wrap">
-<nav class="tabs" id="tabs" aria-label="เมนู"><a href="#d11" data-t="plan">แผนรายวัน</a><a href="#budget" data-t="budget">งบประมาณ</a><a href="#tips" data-t="tips">ข้อควรรู้</a></nav>
-<nav class="rail" id="nav" aria-label="เลือกวัน"></nav>
-</div></div>
+<div class="days" id="days"><nav id="nav" aria-label="เลือกวัน"></nav></div>
 
 <style>
-main{padding:18px 0 40px}
-.dh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.dh h2{font-size:clamp(26px,6.4vw,34px)}
-.tag{color:#fff;background:var(--c);border-radius:99px;padding:2px 12px;font-size:13.5px;white-space:nowrap}
-.sum{color:var(--mut);margin:8px 0 0;font-size:15px}
-.stay{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
-.stay svg{flex:none;width:18px;height:18px;color:var(--c)}
-.stay b{font-weight:600}
-.note{background:var(--warn);color:var(--warnink);border-radius:10px;padding:10px 14px;margin:10px 0 0;font-size:14.5px}
+main{padding:18px 0 24px}
+.dayhead{display:flex;align-items:center;gap:14px}
+.lineb{flex:none;width:56px;height:56px;border-radius:50%;border:7px solid var(--c);background:var(--card);display:grid;place-items:center;font-family:Prompt,sans-serif;font-weight:700;font-size:20px}
+.dayhead h2{font-size:clamp(24px,6vw,30px);font-weight:700}
+.dayhead p{margin:2px 0 0;color:var(--mut);font-size:14.5px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.fact{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:14px}
+.fact svg{width:17px;height:17px;flex:none;color:var(--c)}
+.sum{margin:12px 0 0;font-size:15px;color:var(--mut)}
+.note{display:flex;gap:10px;background:var(--warn);color:var(--warnInk);border-radius:12px;padding:11px 14px;margin:12px 0 0;font-size:14.5px;line-height:1.5}
+.note svg{flex:none;width:20px;height:20px;margin-top:1px}
 .note b{font-weight:600}
-ol.stops{list-style:none;margin:20px 0 0;padding:0}
-.stop{display:grid;grid-template-columns:44px 20px minmax(0,1fr);column-gap:8px}
-.tm{font-family:Anuphan,sans-serif;font-weight:700;font-size:15px;text-align:right;white-space:nowrap;padding-top:13px;font-variant-numeric:tabular-nums}
-.rl{position:relative}
-.rl::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:4px;background:var(--c);opacity:.3}
-.stop:first-child .rl::before{top:18px}.stop:last-child .rl::before{bottom:auto;height:18px}
-.rl::after{content:"";position:absolute;left:1px;top:14px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--c);box-sizing:border-box}
-.cd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
-.ph{float:right;width:88px;height:88px;margin:0 0 6px 12px;border-radius:10px;overflow:hidden;background:var(--line);position:relative}
+ol.tl{list-style:none;margin:22px 0 0;padding:0;position:relative}
+.st{display:grid;grid-template-columns:50px minmax(0,1fr);column-gap:12px;position:relative;padding-bottom:12px}
+.st::before{content:"";position:absolute;left:56px;top:0;bottom:0;width:4px;background:var(--c);border-radius:2px;opacity:.35}
+.st:first-child::before{top:18px}.st:last-child::before{bottom:auto;height:18px}
+.tm{font-family:Prompt,sans-serif;font-weight:600;font-size:15px;text-align:right;padding-top:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.box{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 12px 18px;margin-left:10px}
+.box::before{content:"";position:absolute;left:-18px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--card);border:4px solid var(--c)}
+.st.next .box{border:2px solid var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.st.next .box::before{background:var(--c)}
+.nexttag{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--c);border-radius:6px;padding:0 8px;margin-bottom:4px}
+.box h3{font-size:16.5px;font-weight:600;line-height:1.35}
+.box p{margin:3px 0 0;font-size:14.5px;color:var(--mut);line-height:1.5}
+.tag{display:inline-block;font-family:"Noto Sans Thai",sans-serif;font-size:12px;font-weight:600;border-radius:6px;padding:0 7px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.tag.food{color:#fff;background:var(--food)}
+.price{display:inline-flex;margin-top:6px;font-size:13.5px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:6px;padding:1px 8px}
+.ph{float:right;width:80px;height:80px;margin:2px 0 6px 12px;border-radius:12px;overflow:hidden;background:var(--line);position:relative}
 .ph[hidden]{display:none}
 .ph a{display:block;width:100%;height:100%}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph span{position:absolute;left:0;right:0;bottom:0;font-size:11px;line-height:1.5;text-align:center;background:rgba(0,0,0,.6);color:#fff}
-.cd .tr{clear:both}
-.cd::after{content:"";display:block;clear:both}
-@media(max-width:400px){.ph{width:72px;height:72px}}
-.cd h3{font-size:17px;line-height:1.3}
-.cd p{margin:4px 0 0;color:var(--mut);font-size:14.5px;line-height:1.5}
-.food{display:inline-block;font-family:"Noto Sans Thai",sans-serif;font-size:12px;font-weight:600;color:#fff;background:var(--pine);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
-.tr{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px}
-.tr svg{flex:none;width:18px;height:18px;color:var(--c)}
-.tr .w{flex:1;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
-.tr .s{font-weight:600}
-.tr .e{color:var(--mut)}
-.tr a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:13px}
-.cost{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--c)}
-@media(max-width:400px){.stop{grid-template-columns:40px 20px minmax(0,1fr);column-gap:6px}.tm{font-size:14px}}
+.ph span{position:absolute;left:0;right:0;bottom:0;font-size:11px;line-height:1.6;text-align:center;background:rgba(0,0,0,.6);color:#fff}
+.go{clear:both;display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);flex-wrap:wrap}
+.lb{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.lb em{font-style:normal;flex:none;min-width:26px;height:26px;padding:0 4px;border-radius:50%;border:3.5px solid var(--lc);display:grid;place-items:center;font-family:Prompt,sans-serif;font-size:10.5px;font-weight:700;background:#fff;color:#141a33}
+.lb em.car{border-radius:7px;border-color:var(--mut);background:var(--card);color:var(--ink)}
+.lb em.car svg{width:15px;height:15px}
+.ex{display:inline-flex;align-items:center;gap:5px;background:var(--exit);color:var(--exitInk);font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px}
+.ex.soft{background:transparent;color:var(--mut);font-weight:500;padding:0}
+.map{margin-left:auto;display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 13px;border-radius:999px;background:var(--ai);color:#fff;text-decoration:none;font-size:13.5px;font-weight:600}
+:root[data-theme=dark] .map{background:#2f3f86}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .map{background:#2f3f86}}
+.map svg{width:15px;height:15px}
+@media(max-width:400px){.st{grid-template-columns:42px minmax(0,1fr);column-gap:10px}.st::before{left:48px}.tm{font-size:14px}.ph{width:68px;height:68px}}
 </style>
 <main><div class="wrap" id="view"></div></main>
 
 <style>
-.kpis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0 18px}
-.big{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.big small{display:block;color:var(--mut);font-size:13px}
-.big b{font-family:Anuphan,sans-serif;font-size:clamp(26px,6vw,34px);white-space:nowrap}
-.big.hl{grid-column:1/-1;background:var(--red);color:#fff;border-color:var(--red)}
-.big.hl small{color:#fff;opacity:.9}
-.ppl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
-.ppl button,.reset{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
-.ppl output{font-family:Anuphan,sans-serif;font-size:24px;min-width:2ch;text-align:center}
-.reset{font-size:14px;padding:0 14px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-th{font-size:13px;color:var(--mut);font-weight:600}
-td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-td input{width:7.2em;font:inherit;font-size:16px;text-align:right;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-td input:focus{outline:2px solid var(--red);border-color:transparent}
-.gh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.ds{display:inline-flex;align-items:center;gap:6px;font-family:"Noto Sans Thai",sans-serif;font-weight:600;font-size:14px}
-.ds button{width:36px;height:36px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
-.ds output{min-width:5.2em;text-align:center;color:var(--red)}
-tr.grp td{background:var(--card);font-weight:600;font-family:Anuphan,sans-serif}
-.sh{font-size:12px;color:var(--pine);white-space:nowrap}
-.bars{margin:18px 0 8px}
-.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
-.bar span.t{height:14px;border-radius:7px;background:var(--red)}
-.bar em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tips h3{font-size:20px;margin:18px 0 6px}
-.tips ul{padding-left:20px;margin:0}
-.tips li{margin:6px 0}
-.src{font-size:13px;color:var(--mut);margin-top:22px}
-.src a{overflow-wrap:anywhere}
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:14px 0 30px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar nav{display:flex;max-width:720px;margin:0 auto}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;text-decoration:none;color:var(--mut);font-size:12.5px;font-weight:600}
+.tabbar svg{width:24px;height:24px}
+.tabbar a[aria-current]{color:var(--ink)}
+.tabbar a[aria-current] svg{color:#3b5bdb}
 </style>
-<footer><div class="wrap">ราคาและเวลาในแผนนี้เป็นค่าประมาณ ณ ต้นเดือนธันวาคม 2026 เช็กอีกครั้งก่อนออกเดินทาง · เปิดลิงก์ Maps เพื่อดูทางเดินจากทางออกสถานี · ภาพจาก Wikipedia / Wikimedia Commons (แตะรูปเพื่อดูที่มา) · รูปที่มีคำว่า "ตัวอย่าง" เป็นภาพเมนูประเภทเดียวกัน ไม่ใช่ร้านจริง</div></footer>
+<div class="tabbar"><nav id="tabs" aria-label="เมนูหลัก">
+<a href="#d11" data-t="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>แผนเที่ยว</a>
+<a href="#budget" data-t="budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>งบประมาณ</a>
+<a href="#tips" data-t="tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>ข้อควรรู้</a>
+</nav></div>
+
+<style>
+.pg h2{font-size:clamp(24px,6vw,30px);font-weight:700}
+.pg .sub{margin:4px 0 0;color:var(--mut);font-size:14.5px}
+.total{margin:16px 0 0;background:var(--ai);color:#fff;border-radius:20px;padding:18px 18px 16px}
+.total small{font-size:14px;opacity:.85}
+.total b{display:block;font-family:Prompt,sans-serif;font-size:clamp(38px,11vw,48px);line-height:1.1;font-weight:700}
+.total .yen{font-size:15px;opacity:.85}
+.stack{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:14px 0 10px;background:rgba(255,255,255,.15)}
+.stack span{display:block;height:100%}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:6px 12px;font-size:13.5px}
+.legend div{display:flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;border-radius:3px;flex:none}
+.legend em{font-style:normal;margin-left:auto;opacity:.9;white-space:nowrap;font-variant-numeric:tabular-nums}
+.grp{margin:16px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.gh i{width:12px;height:12px;border-radius:4px;flex:none}
+.gh h3{font-size:16px;font-weight:600;flex:1}
+.gh .pp{font-family:Prompt,sans-serif;font-weight:600;white-space:nowrap}
+.split{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
+.split button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.split output{font-weight:600;color:var(--ink);min-width:4.5em;text-align:center}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 6.6em 5.6em;gap:10px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);font-size:14.5px}
+.row:last-child{border-bottom:0}
+.row input{width:100%;font:inherit;font-size:16px;text-align:right;padding:6px 8px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.row .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut)}
+.hint{font-size:13px;color:var(--mut);margin:14px 0 0}
+.btn2{margin-top:14px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+.tipg{margin:16px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px}
+.tipg h3{font-size:16px;font-weight:600;padding:12px 0 4px}
+.tipg ul{list-style:none;margin:0;padding:0}
+.tipg li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.tipg li:first-child{border-top:0}
+.tipg li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#3b5bdb;margin-top:9px}
+.tipg.warn li::before{background:#e8a400}
+footer{color:var(--mut);font-size:12.5px;padding:8px 0 24px}
+</style>
+<footer><div class="wrap">ราคาและเวลาเป็นค่าประมาณ ณ ต้นเดือนธันวาคม 2026 · ภาพจาก Wikipedia / Wikimedia Commons (แตะรูปเพื่อดูที่มา) · รูปที่มีป้าย "ตัวอย่าง" เป็นภาพเมนูประเภทเดียวกัน ไม่ใช่ร้านจริง</div></footer>
 
 <script>
 {
@@ -194,7 +211,7 @@ s:[
 ["17:00","Red Brick · ตลาดคริสต์มาส","ไฟเปิด 16:00 ตลาดเปิดถึง 22:00 (สั่งอาหารรอบสุดท้าย 21:30) จ่ายแบบ cashless","Bashamichi","Exit 6 (ป้าย Red Brick)","Yokohama Red Brick Warehouse","เริ่ม ¥500",1],
 ["21:00","กลับโตเกียว","Minatomirai Line → Yokohama แล้ว JR Ueno-Tokyo Line → Ueno · รถไฟเที่ยวสุดท้าย 23:41","Bashamichi","",""]
 ]},
-{id:"d15",d:"15",w:"อ.",c:"#e07b00",title:"อาซากุสะ → ชินจูกุ",tag:"อังคาร 15 ธ.ค.",sum:"เที่ยวในเมืองตามเส้นทาง Day 1 ในไฟล์: วัด → ศาลเจ้า → ฮาราจูกุ → ชิบูย่า → ชินจูกุ",
+{id:"d15",d:"15",w:"อ.",c:"#e07b00",title:"อาซากุสะ → ชินจูกุ",tag:"อังคาร 15 ธ.ค.",sum:"เที่ยวในเมือง: วัด → ศาลเจ้า → ฮาราจูกุ → ชิบูย่า → ชินจูกุ",
 note:"<b>ย้ายที่พักวันนี้</b> เช็กเอาต์ Vessel Inn แล้วเอากระเป๋าไปฝากที่ Hotel Amanek อาซากุสะ ซึ่งเป็นจุดแรกของวันพอดี · <b>Meiji Jingu ปิด 16:00</b> ในเดือนธันวาคม · <b>จอง Shibuya Sky</b> ออนไลน์ล่วงหน้า",
 s:[
 ["08:00","เช็กเอาต์ Vessel Inn","Hibiya Line Iriya → Ueno แล้ว Ginza Line → Asakusa (~20 นาที)","Iriya (Hibiya H18)","","Vessel Inn Ueno Iriya Station"],
@@ -246,22 +263,6 @@ const BUD=[
 ["อื่นๆ",[
 ["misc","สำรอง / eSIM / ของจุกจิก",10000,0]]]
 ];
-const RATE=0.205;
-const $=s=>document.querySelector(s);
-const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
-const yen=n=>"¥"+Math.round(n).toLocaleString("en-US");
-const thb=n=>"฿"+Math.round(n*RATE).toLocaleString("en-US");
-const DIV0={"รถเช่า 2 วัน":3,"ที่พัก":2};
-let st={v:{},div:{}};
-try{const s=JSON.parse(localStorage.getItem("tk26b")||"null");if(s)st=Object.assign(st,s)}catch(e){}
-const save=()=>{try{localStorage.setItem("tk26b",JSON.stringify(st))}catch(e){}};
-
-const HOTEL={d11:"Tosei Hotel Cocone Ueno Okachimachi",d12:"Vessel Inn Ueno Iriya Station",d13:"Vessel Inn Ueno Iriya Station",d14:"Vessel Inn Ueno Iriya Station",d15:"Hotel Amanek Asakusa Ekimae",d16:""};
-const IC_BED='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>';
-const IC_PLANE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-3-2-7 2-5-5-2 1 3 5-4 1-2-1-1 1z"/></svg>';
-const IC_TRAIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2M8 16l-1 4M16 16l1 4"/><circle cx="9" cy="13" r=".6" fill="currentColor"/><circle cx="15" cy="13" r=".6" fill="currentColor"/></svg>';
-const IC_CAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>';
 const WIKI={
 "ลงจอด Narita T2 (VZ832)":["Narita International Airport"],
 "Negishi (ลิ้นวัวย่าง) หรือ Hamachan":["Gyūtan|Gyutan|Beef tongue",1],
@@ -294,73 +295,112 @@ const WIKI={
 "Ameyoko + ของฝาก":["Ameya-Yokochō|Ameyoko"],
 "Gyukatsu Motomura":["Gyukatsu|Gyūkatsu|Tonkatsu",1]
 };
-const wimg=n=>{const w=WIKI[n];if(!w)return"";return `<figure class="ph" data-w="${esc(w[0])}" hidden><a target="_blank" rel="noopener" title="${w[1]?"ภาพตัวอย่างเมนู · ":""}ภาพจาก Wikipedia"><img alt="" decoding="async"></a>${w[1]?"<span>ตัวอย่าง</span>":""}</figure>`};
+
+const DAYMETA={d11:{c:"#8a8f98",l:"บินถึง",dt:"2026-12-11"},d12:{c:"#00a06b",l:"ฟูจิ",dt:"2026-12-12"},d13:{c:"#0095c8",l:"GALA",dt:"2026-12-13"},d14:{c:"#d6337a",l:"โยโกฮาม่า",dt:"2026-12-14"},d15:{c:"#f08300",l:"ในเมือง",dt:"2026-12-15"},d16:{c:"#7a5cd6",l:"กลับบ้าน",dt:"2026-12-16"}};
+DAYS.forEach(d=>Object.assign(d,{c:DAYMETA[d.id].c,l:DAYMETA[d.id].l,dt:DAYMETA[d.id].dt}));
+const HOTEL={d11:"Tosei Hotel Cocone Ueno Okachimachi",d12:"Vessel Inn Ueno Iriya",d13:"Vessel Inn Ueno Iriya",d14:"Vessel Inn Ueno Iriya",d15:"Hotel Amanek Asakusa Ekimae",d16:""};
+const MODE={d12:"ขับรถเช่า",d13:"ขับรถเช่า"};
+const RATE=0.205;
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const yen=n=>"¥"+Math.round(n).toLocaleString("en-US");
+const thb=n=>"฿"+Math.round(n*RATE).toLocaleString("en-US");
+const I={
+bed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>',
+plane:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-3-2-7 2-5-5-2 1 3 5-4 1-2-1-1 1z"/></svg>',
+car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>',
+train:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 16l-2 4M16 16l2 4"/></svg>',
+pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>',
+pins:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg>'
+};
+/* line badge from station text: Tokyo-style line colour + code */
+function line(stn){
+const s=stn||"";
+const L=[[/ขับรถ/,"car"],[/Hibiya/,"H","#9ca3a8"],[/Toei Asakusa|\(Asakusa A/,"A","#e85298"],[/Ginza|^Asakusa/,"G","#f39700"],[/Chiyoda/,"C","#00bb85"],[/Keisei|Narita Airport/,"KS","#1a4ba0"],[/JR/,"JR","#4caf50"],[/Minatomirai|Bashamichi|Nihon-odori|Motomachi/,"MM","#09357f"],[/รถเมล์/,"BUS","#777"]];
+for(const r of L)if(r[0].test(s))return r[1]==="car"?'<em class="car">'+I.car+'</em>':`<em style="--lc:${r[2]}">${r[1]}</em>`;
+return '<em style="--lc:#999">•</em>';
+}
+let st={v:{},div:{}};
+try{const s=JSON.parse(localStorage.getItem("tk26c")||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem("tk26c",JSON.stringify(st))}catch(e){}};
+/* Tokyo date/time now */
+const tokyo=()=>{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{date:`${g("year")}-${g("month")}-${g("day")}`,hm:`${g("hour")}:${g("minute")}`}};
+const now=tokyo();
+const todayDay=DAYS.find(d=>d.dt===now.date);
+(()=>{const ms=Date.parse("2026-12-11T00:00:00+07:00")-Date.now();const c=$("#count");
+if(todayDay){c.innerHTML=`<small>วันนี้</small><b>วันที่ ${DAYS.indexOf(todayDay)+1}/6</b>`}
+else if(ms>0){c.innerHTML=`<small>ออกเดินทางในอีก</small><b>${Math.ceil(ms/864e5)} วัน</b>`}
+else{c.innerHTML=`<small>ทริปนี้</small><b>จบแล้ว</b>`}})();
+let lastDay=todayDay?todayDay.id:"d11";
+$("#nav").innerHTML=DAYS.map(d=>`<a class="dc" href="#${d.id}" data-id="${d.id}" style="--c:${d.c}"><i>${d.d}</i><span><b>${d.l}</b><small>${d.w} ${d.d} ธ.ค.</small></span></a>`).join("");
+
+const wimg=n=>{const w=WIKI[n];if(!w)return"";return `<figure class="ph" data-w="${esc(w[0])}" hidden><a target="_blank" rel="noopener" title="ภาพจาก Wikipedia"><img alt="" decoding="async"></a>${w[1]?"<span>ตัวอย่าง</span>":""}</figure>`};
 const IMGC={};
 async function wsum(t){if(t in IMGC)return IMGC[t];let r=null;try{const res=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t.replace(/ /g,"_")));if(res.ok){const j=await res.json();const s=j.thumbnail&&j.thumbnail.source;if(s)r={orig:s,src:s.replace(/\/\d+px-/,"/330px-"),url:j.content_urls&&j.content_urls.mobile?j.content_urls.mobile.page:""}}}catch(e){}IMGC[t]=r;return r}
 function loadImgs(){document.querySelectorAll(".ph[data-w]").forEach(async f=>{for(const t of f.dataset.w.split("|")){const r=await wsum(t);if(!r)continue;const img=f.querySelector("img");img.onload=()=>{f.hidden=false};img.onerror=()=>{if(img.src!==r.orig)img.src=r.orig};img.src=r.src;if(r.url)f.querySelector("a").href=r.url;break}})}
-let lastDay="d11";
-$("#nav").innerHTML=DAYS.map(d=>`<a class="st" href="#${d.id}" data-id="${d.id}" style="--c:${d.c}"><i></i><b>${d.d}</b><span>${d.w}</span></a>`).join("");
 
 function dayView(d){
-const stay=HOTEL[d.id]?`<div class="stay">${IC_BED}<span>คืนนี้นอน <b>${HOTEL[d.id]}</b></span></div>`:`<div class="stay">${IC_PLANE}<span><b>บินกลับ VZ833</b> 18:30 → BKK 23:55</span></div>`;
-const fl=d.id==="d11"?`<div class="stay">${IC_PLANE}<span><b>VZ832</b> BKK 10:05 → นาริตะ T2 18:00</span></div>`:"";
-return `<div style="--c:${d.c}"><div class="dh"><h2>${d.title}</h2><span class="tag">${d.tag}</span></div>
-<p class="sum">${d.sum}</p>${fl}${stay}${d.note?`<p class="note">${d.note}</p>`:""}
-<ol class="stops">${d.s.map(x=>{const[t,n,desc,stn,ex,q,cost,food]=x;const car=stn==="ขับรถ";const trRow=(stn||q)?`<div class="tr">${car?IC_CAR:IC_TRAIN}<span class="w">${stn?`<span class="s">${stn}</span>`:""}${ex?`<span class="e">${ex}</span>`:""}</span>${q?`<a href="${maps(q)}" target="_blank" rel="noopener">Maps</a>`:""}</div>`:"";
-return `<li class="stop"><div class="tm">${t}</div><div class="rl"></div><div class="cd">${wimg(n)}<h3>${n}${food?'<span class="food">กิน</span>':""}</h3>${desc?`<p>${desc}</p>`:""}${cost?`<span class="cost">${cost}</span>`:""}${trRow}</div></li>`}).join("")}</ol></div>`;
+const idx=DAYS.indexOf(d)+1;
+let nextI=-1;if(todayDay===d){nextI=d.s.findIndex(x=>x[0]>=now.hm);}
+const facts=[];
+if(d.id==="d11")facts.push(`<span class="fact">${I.plane}VZ832 ถึงนาริตะ 18:00</span>`);
+if(MODE[d.id])facts.push(`<span class="fact">${I.car}${MODE[d.id]}</span>`);
+if(HOTEL[d.id])facts.push(`<span class="fact">${I.bed}${HOTEL[d.id]}</span>`);
+if(d.id==="d16")facts.push(`<span class="fact">${I.plane}VZ833 ออก 18:30</span>`);
+return `<div style="--c:${d.c}">
+<div class="dayhead"><div class="lineb">${idx}</div><div><h2>${d.title}</h2><p>${d.tag}</p></div></div>
+<div class="facts">${facts.join("")}</div>
+<p class="sum">${d.sum}</p>
+${d.note?`<div class="note">${I.alert}<div>${d.note}</div></div>`:""}
+<ol class="tl">${d.s.map((x,i)=>{const[t,n,desc,stn,ex,q,cost,food]=x;
+const go=(stn||q)?`<div class="go"><span class="lb">${line(stn)}<span>${esc(stn||"")}</span></span>${ex?(/Exit|ทางออก/.test(ex)&&!/เช็ก/.test(ex)?`<span class="ex">${esc(ex)}</span>`:`<span class="ex soft">${esc(ex)}</span>`):""}${q?`<a class="map" href="${maps(q)}" target="_blank" rel="noopener">${I.pin}แผนที่</a>`:""}</div>`:"";
+return `<li class="st${i===nextI?" next":""}"><div class="tm">${t}</div><div class="box">${i===nextI?'<span class="nexttag">ถัดไป</span>':""}${wimg(n)}<h3>${n}${food?'<span class="tag food">กิน</span>':""}</h3>${desc?`<p>${desc}</p>`:""}${cost?`<span class="price">${cost}</span>`:""}${go}</div></li>`}).join("")}</ol></div>`;
 }
-function val(k,def){return st.v[k]!=null?st.v[k]:def}
-function dv(g){return st.div&&st.div[g]?st.div[g]:DIV0[g]||1}
+const GC=["#3b5bdb","#00a06b","#7a5cd6","#f08300","#d6337a","#8a8f98"];
+const DIV0={"รถเช่า 2 วัน":3,"ที่พัก":2};
+const val=(k,def)=>st.v[k]!=null?st.v[k]:def;
+const dv=g=>st.div&&st.div[g]?st.div[g]:DIV0[g]||1;
 function budView(){
-let rows="",tot=0,cats=[];
-BUD.forEach(([g,items])=>{let gt=0;const shared=items.some(i=>i[3]);const n=dv(g);
-rows+=`<tr class="grp"><td colspan="3"><div class="gh"><span>${g}</span>${shared?`<span class="ds"><button data-g="${esc(g)}" data-d="-1" aria-label="ลดจำนวนคนที่หาร ${esc(g)}">−</button><output>หาร ${n} คน</output><button data-g="${esc(g)}" data-d="1" aria-label="เพิ่มจำนวนคนที่หาร ${esc(g)}">+</button></span>`:""}</div></td></tr>`;
-items.forEach(([k,label,def,sh])=>{const v=val(k,def);const pp=sh?v/n:v;gt+=pp;rows+=`<tr><td>${label}</td><td class="n"><input id="i-${k}" data-k="${k}" type="number" inputmode="numeric" min="0" step="100" value="${v}" aria-label="${esc(label)} (เยน)"></td><td class="n">${yen(pp)}</td></tr>`});
-tot+=gt;cats.push([g,gt]);});
-const mx=Math.max(...cats.map(c=>c[1]));
-return `<div class="dh"><h2>งบประมาณทั้งทริป</h2></div>
-<p class="sum">ต่อคน ไม่รวมตั๋วเครื่องบินและของช้อปปิ้ง · แก้ตัวเลขในตารางได้ (เยน) · รถเช่าหาร ${dv("รถเช่า 2 วัน")} คน ที่พักหาร ${dv("ที่พัก")} คน ปรับได้ที่หัวตาราง</p>
-<div class="kpis"><div class="big hl"><small>ต่อคน (บาท)</small><b>${thb(tot)}</b></div><div class="big"><small>ต่อคน (เยน)</small><b>${yen(tot)}</b></div><div class="big"><small>ค่ารถต่อคน</small><b>${thb(cats.find(c=>c[0]==="รถเช่า 2 วัน")[1])}</b></div></div>
-<div class="bars">${cats.map(([g,v])=>`<div class="bar"><span>${g}</span><span class="t" style="width:${(v/mx*100).toFixed(1)}%"></span><em>${thb(v)}</em></div>`).join("")}</div>
-<div class="scroll"><table><thead><tr><th>รายการ</th><th class="n">ยอด (¥)</th><th class="n">ต่อคน</th></tr></thead><tbody>${rows}<tr class="grp"><td>รวมต่อคน</td><td></td><td class="n">${yen(tot)}</td></tr></tbody></table></div>
-<p><button class="reset" id="rs">กลับเป็นค่าเริ่มต้น</button></p>
-<p class="src">อัตราแลกเปลี่ยนประมาณ 1 เยน ≈ 0.205 บาท · ค่ารถไฟสนามบิน, Shibuya Sky, Cup Noodles และตลาดคริสต์มาสเช็กจากแหล่งข้อมูลปี 2026 · ที่พัก Amanek ใช้ยอดจริงจากการจอง · ค่ารถเช่า ทางด่วน น้ำมัน Vessel Inn กอนโดลา GALA และอาหาร เป็นค่าประมาณ แก้เป็นยอดจริงได้</p>`;
+let tot=0;const cats=BUD.map(([g,items],gi)=>{const shared=items.some(i=>i[3]);const n=dv(g);let gt=0;
+const rows=items.map(([k,label,def,sh])=>{const v=val(k,def);const pp=sh?v/n:v;gt+=pp;return `<div class="row"><span>${label}</span><input id="i-${k}" data-k="${k}" type="number" inputmode="numeric" min="0" step="100" value="${v}" aria-label="${esc(label)} (เยน)"><span class="v">${yen(pp)}</span></div>`}).join("");
+tot+=gt;return{g,gt,c:GC[gi%GC.length],html:`<section class="grp"><div class="gh"><i style="background:${GC[gi%GC.length]}"></i><h3>${g}</h3><span class="pp">${thb(gt)}</span></div>${shared?`<div class="split">หารกัน<button data-g="${esc(g)}" data-d="-1" aria-label="ลดจำนวนคนที่หาร">−</button><output>${n} คน</output><button data-g="${esc(g)}" data-d="1" aria-label="เพิ่มจำนวนคนที่หาร">+</button></div>`:""}<div class="row" style="font-size:12.5px;color:var(--mut);padding-block:6px"><span>รายการ</span><span style="text-align:right">ยอดรวม (¥)</span><span style="text-align:right">ต่อคน</span></div>${rows}</section>`}});
+return `<div class="pg"><h2>งบประมาณ</h2><p class="sub">ต่อคน ไม่รวมตั๋วเครื่องบินและช้อปปิ้ง · แก้ตัวเลขได้ (เยน)</p>
+<div class="total"><small>ใช้ประมาณคนละ</small><b>${thb(tot)}</b><span class="yen">${yen(tot)}</span>
+<div class="stack">${cats.map(c=>`<span style="width:${(c.gt/tot*100).toFixed(2)}%;background:${c.c}"></span>`).join("")}</div>
+<div class="legend">${cats.map(c=>`<div><i style="background:${c.c}"></i>${c.g}<em>${thb(c.gt)}</em></div>`).join("")}</div></div>
+${cats.map(c=>c.html).join("")}
+<button class="btn2" id="rs">กลับเป็นตัวเลขเริ่มต้น</button>
+<p class="hint">อัตราแลกเปลี่ยน 1 เยน ≈ 0.205 บาท · ค่ารถไฟสนามบิน Shibuya Sky Cup Noodles และตลาดคริสต์มาส เช็กราคาจริงปี 2026 แล้ว · ที่พัก Amanek ใช้ยอดจากการจอง · ค่ารถเช่า ทางด่วน น้ำมัน Vessel Inn กอนโดลา GALA และอาหาร เป็นค่าประมาณ · ตัวเลขที่แก้จะเก็บในเครื่องนี้เท่านั้น</p></div>`;
 }
 function tipsView(){
-return `<div class="dh" style="--c:var(--red)"><h2>ข้อควรรู้</h2></div>
-<div class="tips">
-<h3>ต้องจองหรือเตรียมก่อนไป</h3><ul>
-<li>ที่พักจองครบแล้ว: Tosei Hotel Cocone (11) · Vessel Inn Ueno Iriya (12–15) · Hotel Amanek Asakusa Ekimae (15–16)</li>
-<li>ใบขับขี่สากล (IDP) + ใบขับขี่ไทย + พาสปอร์ต สำหรับรับรถ 12 ธ.ค.</li>
-<li>บอกบริษัทรถว่าจะขับไปนีงาตะ ต้องการ<b>ยางหิมะ (studless)</b> และ ETC card</li>
-<li>Shibuya Sky ซื้อออนไลน์ล่วงหน้า ถูกกว่าหน้างานและรอบเย็นหมดเร็ว</li>
-<li>Suica ใน Apple Wallet ใช้ขึ้นรถไฟ รถเมล์ และร้านสะดวกซื้อ</li></ul>
-<h3>เวลาปิดที่ต้องระวัง</h3><ul>
-<li>Meiji Jingu เดือนธันวาคม เปิด 06:40 ปิด 16:00</li>
-<li>Cup Noodles Museum ปิดวันอังคาร เข้าได้ถึง 17:00</li>
-<li>GALA Yuzawa 12–18 ธ.ค. เปิดแบบท่องเที่ยว ยังไม่มีสกี/สโนว์บอร์ด</li>
-<li>พระอาทิตย์ตกราว 16:30 วางจุดชมวิวให้ทัน</li></ul>
-<h3>ที่อยู่ในลิสต์แต่ไม่ได้ใส่</h3><ul>
-<li>Tokyo Skytree, Edo-Tokyo Museum (เปิดแล้วตั้งแต่ 31 มี.ค. 2026), teamLab Borderless, Ghibli Museum (ต้องมีตั๋วล่วงหน้า), Takanawa Gateway City, Imperial Palace, Toyosu</li></ul>
+const g=(t,items,w)=>`<section class="tipg${w?" warn":""}"><h3>${t}</h3><ul>${items.map(i=>`<li><span>${i}</span></li>`).join("")}</ul></section>`;
+return `<div class="pg"><h2>ข้อควรรู้</h2><p class="sub">อ่านก่อนออกเดินทาง</p>
+${g("เที่ยวบินและที่พัก",["ขาไป VZ832 · 11 ธ.ค. BKK 10:05 → นาริตะ T2 18:00","ขากลับ VZ833 · 16 ธ.ค. นาริตะ 18:30 → BKK 23:55","11 ธ.ค. Tosei Hotel Cocone Ueno Okachimachi","12–15 ธ.ค. Vessel Inn Ueno Iriya","15–16 ธ.ค. Hotel Amanek Asakusa Ekimae"])}
+${g("ต้องเตรียมก่อนไป",["ใบขับขี่สากล + ใบขับขี่ไทย + พาสปอร์ต สำหรับรับรถ 12 ธ.ค.","บอกบริษัทรถเช่าว่าจะขับไปนีงาตะ ขอ<b>ยางหิมะ</b>และ ETC card","จอง Shibuya Sky ออนไลน์ล่วงหน้า ถูกกว่าหน้างาน","เพิ่ม Suica หรือ ICOCA ใน Apple Wallet เติมเงินครั้งแรก ¥3,000–5,000"])}
+${g("เวลาปิดที่ต้องระวัง",["Meiji Jingu เดือนธันวาคมปิด 16:00","Cup Noodles Museum ปิดวันอังคาร เข้าได้ถึง 17:00","GALA Yuzawa 12–18 ธ.ค. ยังไม่เปิดให้เล่นสกี เล่นหิมะและนั่งกอนโดลาได้","พระอาทิตย์ตกราว 16:30"],1)}
+${g("อยู่ในลิสต์แต่ไม่ได้ใส่ในแผน",["Tokyo Skytree, Edo-Tokyo Museum, teamLab Borderless, Ghibli Museum (ต้องมีตั๋วล่วงหน้า), Takanawa Gateway City, Imperial Palace, Toyosu"])}
 </div>`;
 }
 function render(){
 const h=(location.hash||"#"+lastDay).slice(1);
 const d=DAYS.find(x=>x.id===h);
-const id=d?h:(h==="budget"||h==="tips"?h:"d11");
+const id=d?h:(h==="budget"||h==="tips"?h:lastDay);
 if(d)lastDay=id;
-$("#view").innerHTML=d?dayView(d):id==="budget"?budView():id==="tips"?tipsView():dayView(DAYS[0]);
-const t=d||!["budget","tips"].includes(id)?"plan":id;
+const dd=d||(id.startsWith("d")?DAYS.find(x=>x.id===id):null);
+$("#view").innerHTML=dd?dayView(dd):id==="budget"?budView():tipsView();
+const t=dd?"plan":id;
 document.querySelectorAll("#tabs a").forEach(a=>{a.toggleAttribute("aria-current",a.dataset.t===t);if(a.dataset.t==="plan")a.href="#"+lastDay});
-$("#nav").hidden=t!=="plan";
-document.querySelectorAll(".st").forEach(a=>a.toggleAttribute("aria-current",a.dataset.id===id));
+$("#days").hidden=t!=="plan";
+document.querySelectorAll(".dc").forEach(a=>{const on=a.dataset.id===id;a.toggleAttribute("aria-current",on);if(on)a.scrollIntoView({block:"nearest",inline:"center"})});
 if(id==="budget")bindBud();
-if(d)loadImgs();
+if(dd)loadImgs();
 }
 function bindBud(){
-document.querySelectorAll(".ds button").forEach(bt=>bt.onclick=()=>{const g=bt.dataset.g;const n=Math.min(10,Math.max(1,dv(g)+Number(bt.dataset.d)));st.div=st.div||{};st.div[g]=n;save();render()});
+document.querySelectorAll(".split button").forEach(bt=>bt.onclick=()=>{const g=bt.dataset.g;st.div=st.div||{};st.div[g]=Math.min(10,Math.max(1,dv(g)+Number(bt.dataset.d)));save();render()});
 $("#rs").onclick=()=>{st={v:{},div:{}};save();render()};
-document.querySelectorAll("td input").forEach(inp=>inp.onchange=()=>{const n=Math.max(0,Number(inp.value)||0);st.v[inp.dataset.k]=n;save();const k=inp.id;render();const f=document.getElementById(k);if(f)f.focus()});
+document.querySelectorAll(".row input").forEach(inp=>inp.onchange=()=>{st.v[inp.dataset.k]=Math.max(0,Number(inp.value)||0);save();const k=inp.id;render();const f=document.getElementById(k);if(f)f.focus()});
 }
 addEventListener("hashchange",()=>{render();scrollTo({top:0})});
 render();

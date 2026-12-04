@@ -120,6 +120,7 @@ ol.tl{list-style:none;margin:22px 0 0;padding:0;position:relative}
 </style>
 <div class="tabbar"><nav id="tabs" aria-label="เมนูหลัก">
 <a href="#d11" data-t="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>แผนเที่ยว</a>
+<a href="#routes" data-t="routes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>เส้นทาง</a>
 <a href="#budget" data-t="budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>งบประมาณ</a>
 <a href="#tips" data-t="tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>ข้อควรรู้</a>
 </nav></div>
@@ -159,6 +160,31 @@ ol.tl{list-style:none;margin:22px 0 0;padding:0;position:relative}
 .tipg li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#3b5bdb;margin-top:9px}
 .tipg.warn li::before{background:#e8a400}
 footer{color:var(--mut);font-size:12.5px;padding:8px 0 24px}
+</style>
+<style>
+.rt{margin:16px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.rth{display:flex;align-items:center;gap:12px;padding:14px 14px 10px}
+.rth .lineb{width:42px;height:42px;border-width:5px;font-size:16px}
+.rth h3{font-size:17px;font-weight:600}
+.rth p{margin:0;font-size:13.5px;color:var(--mut)}
+.vd{margin-left:auto;flex:none;font-size:13px;font-weight:600;border-radius:999px;padding:3px 11px;white-space:nowrap}
+.vd.ok{background:color-mix(in srgb,#12a150 16%,transparent);color:light-dark(#0c7a3c,#5fd38f)}
+.vd.minor{background:color-mix(in srgb,#e8a400 20%,transparent);color:light-dark(#7a5600,#ffd25e)}
+.vd.fix{background:color-mix(in srgb,#e8590c 18%,transparent);color:light-dark(#b3420a,#ff9b5e)}
+.rfig{position:relative;height:200px;margin:0 14px;border-radius:12px;background:color-mix(in srgb,var(--c) 7%,var(--bg))}
+.rfig svg{position:absolute;inset:0;width:100%;height:100%}
+.rfig .cap{position:absolute;left:10px;bottom:6px;font-size:12px;color:var(--mut)}
+ol.rl{list-style:none;margin:10px 0 0;padding:0 14px 6px}
+ol.rl li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+ol.rl .n{width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:Prompt,sans-serif;font-weight:600;font-size:13px;margin-top:1px}
+ol.rl b{font-weight:600;font-size:15px}
+ol.rl span{display:block;font-size:13.5px;color:var(--mut)}
+ol.rl .leg{display:block;grid-column:2;font-size:12.5px;color:var(--mut);padding:3px 0 7px;border-left:2px dashed color-mix(in srgb,var(--c) 45%,transparent);margin-left:-24px;padding-left:22px}
+.rnote{margin:4px 14px 14px;font-size:14px;line-height:1.55;background:var(--bg);border-radius:12px;padding:10px 12px}
+.rnote b{font-weight:600}
+.verdict{margin:16px 0 0;background:var(--ai);color:#fff;border-radius:18px;padding:16px}
+.verdict h3{font-size:18px;font-weight:600}
+.verdict p{margin:6px 0 0;font-size:14.5px;opacity:.92}
 </style>
 <footer><div class="wrap">ราคาและเวลาเป็นค่าประมาณ ณ ต้นเดือนธันวาคม 2026 · ภาพจาก Wikipedia / Wikimedia Commons (แตะรูปเพื่อดูที่มา) · รูปที่มีป้าย "ตัวอย่าง" เป็นภาพเมนูประเภทเดียวกัน ไม่ใช่ร้านจริง</div></footer>
 
@@ -383,19 +409,52 @@ ${g("เวลาปิดที่ต้องระวัง",["Meiji Jingu �
 ${g("อยู่ในลิสต์แต่ไม่ได้ใส่ในแผน",["Tokyo Skytree, Edo-Tokyo Museum, teamLab Borderless, Ghibli Museum (ต้องมีตั๋วล่วงหน้า), Takanawa Gateway City, Imperial Palace, Toyosu"])}
 </div>`;
 }
+
+const ROUTES={
+d11:{v:"ok",vt:"ไม่ย้อน",pts:[["สนามบินนาริตะ T2","ลงเครื่อง 18:00",35.772,140.386],["อุเอโนะ · โอกาจิมาจิ","เช็กอิน Tosei + มื้อดึก",35.708,139.775]],legs:["Keisei Main Line ~75 นาที"],note:"ทางตรงจากสนามบินเข้าเมืองเส้นเดียว"},
+d12:{v:"ok",vt:"ไม่ย้อน",cap:"แผนที่เริ่มจากสถานีโตเกียว",map:[2,3,4,5,6,7,8],pts:[["โอกาจิมาจิ","เช็กเอาต์ Tosei",35.707,139.775],["อิริยะ","ฝากกระเป๋า Vessel Inn",35.722,139.785],["สถานีโตเกียว","รับรถเช่า",35.681,139.767],["สะพาน Yume no Ohashi","วิวฟูจิสะท้อนน้ำ",35.150,138.676],["น้ำตก Shiraito","",35.312,138.587],["ทะเลสาบคาวากุจิ","มื้อกลางวัน The Park",35.517,138.750],["Chureito + Shimoyoshida","เจดีย์แดง ถนนวิวฟูจิ",35.497,138.803],["ทะเลสาบยามานากะ","พระอาทิตย์ตก",35.415,138.875],["อิริยะ · อุเอโนะ","เช็กอิน + มื้อเย็น",35.722,139.785]],legs:["Hibiya Line 5 นาที","รถไฟ ~15 นาที","ขับรถ ~1 ชม. 45 นาที","ขับรถ ~40 นาที","ขับรถ ~50 นาที","ขับรถ ~15 นาที","ขับรถ ~25 นาที","ขับรถ ~2 ชม."],note:"ช่วงฟูจิวนเป็นวงจากใต้ขึ้นเหนือแล้วไปตะวันออก ไม่ขับซ้ำทาง ช่วงเช้าแวะฝากกระเป๋าที่อิริยะก่อนลงไปสถานีโตเกียว อ้อมไปราว 10 นาที แต่คืนนี้ต้องนอนที่นั่นอยู่แล้ว"},
+d13:{v:"fix",vt:"ควรสลับ",cap:"แผนที่แสดงช่วงเย็นในโตเกียว",map:[2,3,4,5],pts:[["อิริยะ","ออกเดินทาง",35.722,139.785],["GALA Yuzawa","เล่นหิมะ",36.950,138.800],["สถานีโตเกียว","คืนรถ",35.681,139.767],["อุเอโนะ","มื้อเย็น Taishoen",35.711,139.774],["คามิยะโจ","Tokyo Tower + Azabudai",35.663,139.745],["อิริยะ","กลับที่พัก",35.722,139.785]],legs:["ขับรถ ~2.5–3 ชม.","ขับรถ ~3 ชม.","JR ~8 นาที","Hibiya Line ~20 นาที","Hibiya Line ~25 นาที"],note:"<b>ช่วงเย็นมีย้อนทาง:</b> คืนรถที่สถานีโตเกียว ขึ้นไปกินที่อุเอโนะ แล้วลงใต้ไปโตเกียวทาวเวอร์ ก่อนย้อนขึ้นเหนือกลับที่พัก <b>ทางที่ดีกว่า:</b> คืนรถแล้วไปโตเกียวทาวเวอร์ก่อน (ใกล้สถานีโตเกียว) จากนั้นนั่ง Hibiya Line สายเดียวกลับอุเอโนะ กินเนื้อย่าง แล้วต่ออีก 1 สถานีถึงที่พัก"},
+d14:{v:"minor",vt:"ย้อนนิดหน่อย",cap:"แผนที่แสดงเฉพาะในโยโกฮาม่า",pts:[["สถานีโยโกฮาม่า","มาจากอุเอโนะ ~40 นาที",35.466,139.622],["Sankeien","สวนญี่ปุ่น",35.416,139.662],["ไชน่าทาวน์","มื้อกลางวัน",35.443,139.646],["Yamashita Park","",35.446,139.650],["Cup Noodles Museum","",35.455,139.639],["Osanbashi Pier","พระอาทิตย์ตก",35.451,139.647],["Red Brick","ตลาดคริสต์มาส",35.452,139.643]],legs:["รถเมล์ ~35 นาที","รถเมล์ ~20 นาที","เดิน 5 นาที","เดิน ~20 นาที","เดิน ~15 นาที","เดิน ~10 นาที"],note:"ย้อนไปมาเล็กน้อยช่วงบ่าย แต่ทุกจุดอยู่ในระยะเดินไม่เกิน 1.5 กม. ที่จัดแบบนี้เพราะ Cup Noodles รับคนเข้าถึง 17:00 และต้องไปถึงท่าเรือทันพระอาทิตย์ตกราว 16:30 จึงปล่อยไว้ได้"},
+d15:{v:"ok",vt:"ไม่ย้อน",pts:[["อิริยะ","เช็กเอาต์",35.722,139.785],["อาซากุสะ","ฝากกระเป๋า วัด ศาลเจ้า มื้อเที่ยง",35.712,139.797],["Meiji Jingu","",35.676,139.699],["ฮาราจูกุ","",35.671,139.703],["ชิบูย่า","Shibuya Sky",35.658,139.702],["ชินจูกุ","Godzilla + มื้อเย็น",35.693,139.702],["อาซากุสะ","เช็กอิน Amanek",35.712,139.797]],legs:["รถไฟ ~20 นาที","Ginza + Chiyoda Line ~40 นาที","เดิน 5 นาที","เดิน Cat Street ~20 นาที","JR ~7 นาที","JR + Ginza Line ~35 นาที"],note:"ไปทางตะวันตกแล้วไล่ลงใต้ขึ้นเหนือตามแนวสาย Yamanote ก่อนกลับโรงแรม ขากลับนั่งไกลหน่อยแต่ต้องกลับที่พักอยู่แล้ว"},
+d16:{v:"minor",vt:"ย้อนนิดหน่อย",cap:"แผนที่ไม่รวมขาไปสนามบิน",map:[0,1,2,3],pts:[["อาซากุสะ","ออกจากโรงแรม (ฝากกระเป๋า)",35.712,139.797],["ซึกิจิ","ไข่หอยเม่น",35.6655,139.7707],["อุเอโนะ","Ameyoko + มื้อเที่ยง",35.709,139.774],["อาซากุสะ","รับกระเป๋า",35.712,139.797],["สนามบินนาริตะ T2","เครื่องออก 18:30",35.772,140.386]],legs:["Toei Asakusa Line ~15 นาที","Hibiya Line ~15 นาที","Ginza Line 5 นาที","Access Express ~1 ชม."],note:"ต้องย้อนกลับอาซากุสะเพื่อรับกระเป๋า แต่อุเอโนะห่างแค่ 5 นาที และจากอาซากุสะมีรถไฟตรงไปสนามบินอยู่แล้ว"}
+};
+function routeFig(d,r){const idx=r.map||r.pts.map((_,i)=>i);return `<div class="rfig" data-day="${d.id}"><svg aria-hidden="true"></svg>${r.cap?`<span class="cap">${r.cap}</span>`:""}</div>`}
+function drawRoutes(){document.querySelectorAll(".rfig").forEach(f=>{const s=f.querySelector("svg");const d=DAYS.find(x=>x.id===f.dataset.day);const r=ROUTES[d.id];const idx=r.map||r.pts.map((_,i)=>i);
+const draw=()=>{const W=f.clientWidth,H=f.clientHeight;const P=idx.map(i=>({i,la:r.pts[i][2],lo:r.pts[i][3]}));const k=Math.cos(35.6*Math.PI/180);
+let x0=Math.min(...P.map(p=>p.lo*k)),x1=Math.max(...P.map(p=>p.lo*k)),y0=Math.min(...P.map(p=>p.la)),y1=Math.max(...P.map(p=>p.la));
+const pad=24,sw=(W-2*pad)/Math.max(x1-x0,1e-6),sh=(H-2*pad-14)/Math.max(y1-y0,1e-6);let sx=sw,sy=sh;const lim=2.2;if(sx>sy*lim)sx=sy*lim;if(sy>sx*lim)sy=sx*lim;
+const ox=(W-(x1-x0)*sx)/2,oy=(H-14-(y1-y0)*sy)/2;
+const xy=P.map(p=>[ox+(p.lo*k-x0)*sx,oy+(y1-p.la)*sy,p.i]);
+for(let it=0;it<60;it++){for(let a2=0;a2<xy.length;a2++)for(let b2=a2+1;b2<xy.length;b2++){let dx=xy[b2][0]-xy[a2][0],dy=xy[b2][1]-xy[a2][1],L=Math.hypot(dx,dy);const m=28;if(L<m){if(L<.01){dx=1;dy=.3;L=1.04}const push=(m-L)/2/L;xy[a2][0]-=dx*push;xy[a2][1]-=dy*push;xy[b2][0]+=dx*push;xy[b2][1]+=dy*push}}
+xy.forEach(p=>{p[0]=Math.min(W-14,Math.max(14,p[0]));p[1]=Math.min(H-24,Math.max(14,p[1]))})}
+const pts=xy;
+let path=xy.map(([x,y],j)=>(j?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)).join(" ");
+let mids="";for(let j=1;j<xy.length;j++){const[a,b]=[xy[j-1],xy[j]];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(L<34)continue;const mx=a[0]+dx*.55,my=a[1]+dy*.55,ang=Math.atan2(dy,dx)*180/Math.PI;mids+=`<path d="M-5 -5 L4 0 L-5 5" fill="none" stroke="${d.c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(${mx.toFixed(1)} ${my.toFixed(1)}) rotate(${ang.toFixed(1)})"/>`}
+s.innerHTML=`<path d="${path}" fill="none" stroke="${d.c}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>${mids}`+pts.map(([x,y,i])=>`<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${d.c}" stroke="#fff" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12" font-weight="600" fill="#fff">${i+1}</text></g>`).join("")};
+if(f._ro)f._ro.disconnect();f._ro=new ResizeObserver(draw);f._ro.observe(f);draw()})}
+function routesView(){
+const cnt={ok:0,minor:0,fix:0};DAYS.forEach(d=>cnt[ROUTES[d.id].v]++);
+return `<div class="pg"><h2>เส้นทางแต่ละวัน</h2><p class="sub">เช็กว่าเดินทางไม่ย้อนไปย้อนมา ตัวเลขบนแผนที่ตรงกับรายการด้านล่าง</p>
+<div class="verdict"><h3>ภาพรวม: ส่วนใหญ่ไม่ย้อน</h3><p>ไม่ย้อนเลย ${cnt.ok} วัน · ย้อนเล็กน้อยแต่ไม่เสียเวลา ${cnt.minor} วัน · ควรสลับลำดับ ${cnt.fix} วัน (คืนวันที่ 13)</p></div>
+${DAYS.map((d,di)=>{const r=ROUTES[d.id];return `<section class="rt" style="--c:${d.c}"><div class="rth"><div class="lineb">${di+1}</div><div><h3>${d.title}</h3><p>${d.tag}</p></div><span class="vd ${r.v}">${r.vt}</span></div>
+${routeFig(d,r)}
+<ol class="rl">${r.pts.map((p,i)=>`<li><span class="n">${i+1}</span><div><b>${p[0]}</b>${p[1]?`<span>${p[1]}</span>`:""}</div>${i<r.legs.length?`<span class="leg">${r.legs[i]}</span>`:""}</li>`).join("")}</ol>
+<div class="rnote">${r.note}</div></section>`}).join("")}</div>`;
+}
 function render(){
 const h=(location.hash||"#"+lastDay).slice(1);
 const d=DAYS.find(x=>x.id===h);
-const id=d?h:(h==="budget"||h==="tips"?h:lastDay);
+const id=d?h:(["budget","tips","routes"].includes(h)?h:lastDay);
 if(d)lastDay=id;
 const dd=d||(id.startsWith("d")?DAYS.find(x=>x.id===id):null);
-$("#view").innerHTML=dd?dayView(dd):id==="budget"?budView():tipsView();
+$("#view").innerHTML=dd?dayView(dd):id==="budget"?budView():id==="routes"?routesView():tipsView();
 const t=dd?"plan":id;
 document.querySelectorAll("#tabs a").forEach(a=>{a.toggleAttribute("aria-current",a.dataset.t===t);if(a.dataset.t==="plan")a.href="#"+lastDay});
 $("#days").hidden=t!=="plan";
 document.querySelectorAll(".dc").forEach(a=>{const on=a.dataset.id===id;a.toggleAttribute("aria-current",on);if(on)a.scrollIntoView({block:"nearest",inline:"center"})});
 if(id==="budget")bindBud();
 if(dd)loadImgs();
+if(id==="routes")drawRoutes();
 }
 function bindBud(){
 document.querySelectorAll(".split button").forEach(bt=>bt.onclick=()=>{const g=bt.dataset.g;st.div=st.div||{};st.div[g]=Math.min(10,Math.max(1,dv(g)+Number(bt.dataset.d)));save();render()});

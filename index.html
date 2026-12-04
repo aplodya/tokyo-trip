@@ -270,28 +270,28 @@ const WIKI={
 "Shimoyoshida Honcho":["Fujiyoshida"],
 "ทะเลสาบยามานากะ":["Lake Yamanaka"],
 "Miura Misaki Port":["Conveyor belt sushi",1],
-"GALA Yuzawa":["Gala Yuzawa|Gala-Yuzawa Station|Yuzawa, Niigata"],
+"GALA Yuzawa":["Gala-Yuzawa Station|Yuzawa, Niigata"],
 "Taishoen (ยากินิกุ)":["Yakiniku",1],
 "Tokyo Tower + Azabudai Hills":["Tokyo Tower"],
 "Sankeien":["Sankei-en"],
 "China Town · มื้อกลางวัน":["Yokohama Chinatown"],
 "Yamashita Park":["Yamashita Park"],
-"Cup Noodles Museum":["Cupnoodles Museum|CupNoodles Museum|Momofuku Ando Instant Ramen Museum"],
+"Cup Noodles Museum":["Cupnoodles Museum|Cup Noodles|Minato Mirai 21"],
 "Osanbashi Pier":["Ōsanbashi Pier|Osanbashi Pier"],
 "Red Brick · ตลาดคริสต์มาส":["Yokohama Red Brick Warehouse|Red Brick Warehouse"],
 "Sensō-ji":["Sensō-ji"],
-"Matsuchiyama Shoden":["Matsuchiyama Shōden|Matsuchiyama Shoden"],
+"Matsuchiyama Shoden":["Matsuchiyama|Asakusa"],
 "Maguro Bito หรือ Asakusa Ushimitsu":["Kaisendon|Donburi",1],
 "Meiji Jingu":["Meiji Shrine"],
 "ฮาราจูกุ":["Takeshita Street|Harajuku"],
 "Shibuya Sky + Scramble":["Shibuya Scramble Square|Shibuya Crossing"],
 "ชินจูกุ · Godzilla Head":["Kabukichō|Shinjuku"],
 "Tsunahachi (เทมปุระ)":["Tempura",1],
-"Tsukiji Unitora":["Tsukiji Outer Market|Tsukiji fish market"],
+"Tsukiji Unitora":["Tsukiji fish market"],
 "Ameyoko + ของฝาก":["Ameya-Yokochō|Ameyoko"],
 "Gyukatsu Motomura":["Gyukatsu|Gyūkatsu|Tonkatsu",1]
 };
-const wimg=n=>{const w=WIKI[n];if(!w)return"";return `<figure class="ph" data-w="${esc(w[0])}" hidden><img alt="" loading="lazy" decoding="async"><figcaption><a target="_blank" rel="noopener">${w[1]?"ภาพตัวอย่างเมนู · ":""}Wikipedia</a></figcaption></figure>`};
+const wimg=n=>{const w=WIKI[n];if(!w)return"";return `<figure class="ph" data-w="${esc(w[0])}" hidden><img alt="" decoding="async"><figcaption><a target="_blank" rel="noopener">${w[1]?"ภาพตัวอย่างเมนู · ":""}Wikipedia</a></figcaption></figure>`};
 const IMGC={};
 async function wsum(t){if(t in IMGC)return IMGC[t];let r=null;try{const res=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t.replace(/ /g,"_")));if(res.ok){const j=await res.json();const s=j.thumbnail&&j.thumbnail.source;if(s)r={orig:s,src:s.replace(/\/\d+px-/,"/640px-"),url:j.content_urls&&j.content_urls.mobile?j.content_urls.mobile.page:""}}}catch(e){}IMGC[t]=r;return r}
 function loadImgs(){document.querySelectorAll(".ph[data-w]").forEach(async f=>{for(const t of f.dataset.w.split("|")){const r=await wsum(t);if(!r)continue;const img=f.querySelector("img");img.onload=()=>{f.hidden=false};img.onerror=()=>{if(img.src!==r.orig)img.src=r.orig};img.src=r.src;if(r.url)f.querySelector("a").href=r.url;break}})}

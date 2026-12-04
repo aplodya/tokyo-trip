@@ -126,6 +126,7 @@ ol.tl{list-style:none;margin:22px 0 0;padding:0;position:relative}
 <div class="tabbar"><nav id="tabs" aria-label="เมนูหลัก">
 <a href="#d11" data-t="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>แผนเที่ยว</a>
 <a href="#routes" data-t="routes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg>เส้นทาง</a>
+<a href="#food" data-t="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v8a3 3 0 0 0 6 0V3M8 3v18M17 3c-2 0-3 3-3 7h3v11"/></svg>ร้านอาหาร</a>
 <a href="#budget" data-t="budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>งบประมาณ</a>
 <a href="#tips" data-t="tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>ข้อควรรู้</a>
 </nav></div>
@@ -193,6 +194,26 @@ ol.rl .leg{display:block;grid-column:2;font-size:12.5px;color:var(--mut);padding
 .rfare b{color:var(--ink)}
 .verdict p{margin:5px 0 0;font-size:13.5px;opacity:.92}
 </style>
+<style>
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding:0 16px 2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:#fff}
+.fd{margin:12px 0 0;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:12px 14px}
+.fd h3{font-size:15.5px;font-weight:600;line-height:1.3}
+.fd .sub2{margin:1px 0 0;font-size:12.5px;color:var(--mut)}
+.vt{display:inline-block;font-family:"Noto Sans Thai",sans-serif;font-size:11.5px;font-weight:600;color:#fff;background:var(--c);border-radius:6px;padding:0 7px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
+.meta span{font-size:12px;background:var(--bg);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.fd dl{margin:8px 0 0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:4px 8px;font-size:13px;line-height:1.5}
+.fd dt{color:var(--mut);font-weight:600}
+.fd dd{margin:0}
+.fd .go{border-top:1px solid var(--line)}
+.dayln{font-size:12.5px;font-weight:600;color:var(--c);text-decoration:none}
+.unv{margin:16px 0 0;font-size:13px;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+.fsrc{margin:14px 0 0;font-size:12px;color:var(--mut)}
+.fsrc a{color:var(--mut);overflow-wrap:anywhere}
+</style>
 <footer><div class="wrap">ราคาและเวลาเป็นค่าประมาณ ณ ต้นเดือนธันวาคม 2026 · ภาพจาก Wikipedia / Wikimedia Commons (แตะรูปเพื่อดูที่มา) · รูปที่มีป้าย "ตัวอย่าง" เป็นภาพเมนูประเภทเดียวกัน ไม่ใช่ร้านจริง</div></footer>
 
 <script>
@@ -231,7 +252,7 @@ s:[
 ["15:30","ขับกลับโตเกียว","วันอาทิตย์รถติดขาเข้าโตเกียว เผื่อเวลา · ไม่อยากขับตอนมืดนาน","ขับรถ","",""],
 ["19:00","คืนรถ","ถ้าคืนวันอื่นให้ปรับเวลา","JR Tokyo","Yaesu South Exit","Tokyo Station Yaesu South Exit"],
 ["19:30","Tokyo Tower + Azabudai Hills","Marunouchi Line Tokyo → Ginza แล้ว Hibiya Line → Kamiyacho (~15 นาที) · ไฟคริสต์มาสและวิวโตเกียวทาวเวอร์","Kamiyacho (Hibiya H05)","Exit 5 → Azabudai Hills","Azabudai Hills","Metro ¥180"],
-["21:00","Taishoen (ยากินิกุ)","Hibiya Line Kamiyacho → Ueno สายเดียว ~20 นาที · เช็กเวลาปิดร้านก่อน ทางเลือก: Gyukatsu Motomura","JR Ueno","Shinobazu Exit","Taishoen Ueno","Hibiya ¥210",1],
+["21:00","Taishoen (ยากินิกุ)","Hibiya Line Kamiyacho → Ueno สายเดียว ~20 นาที · ร้านสั่งรอบสุดท้าย 21:30 ควรจองโต๊ะไว้ก่อน หรือไปสาขาหน้าสถานีอุเอโนะ","JR Ueno","Shinobazu Exit","Taishoen Ueno","Hibiya ¥210",1],
 ["22:30","กลับ Vessel Inn","Hibiya Line Ueno → Iriya 1 สถานี","Iriya (Hibiya H18)","","Vessel Inn Ueno Iriya Station","Hibiya ¥180"]
 ]},
 {id:"d14",d:"14",w:"จ.",c:"#c2185b",title:"โยโกฮาม่า",tag:"จันทร์ 14 ธ.ค.",sum:"สวนญี่ปุ่นตอนเช้า → ไชน่าทาวน์ → พิพิธภัณฑ์คัพนู้ดเดิ้ล → พระอาทิตย์ตกที่ท่าเรือ → ตลาดคริสต์มาสตอนไฟเปิด",
@@ -454,13 +475,52 @@ ${routeFig(d,r)}
 <ol class="rl">${r.pts.map((p,i)=>`<li><span class="n">${i+1}</span><div><b>${p[0]}</b>${p[1]?`<span>${p[1]}</span>`:""}</div>${i<r.legs.length?`<span class="leg">${r.legs[i]}</span>`:""}</li>`).join("")}</ol>
 <div class="rnote">${r.note}</div></section>`}).join("")}</div>`;
 }
+const FOOD=[
+{d:"d11",n:"Negishi (ลิ้นวัวย่าง)",a:"อุเอโนะ",t:"ลิ้นวัว · เซ็ตข้าวบาร์เลย์",w:"Beef tongue",price:"~¥2,000–3,000",wait:"ปกติไม่ค่อยรอ",hrs:"",order:"เซ็ตลิ้นวัว 2–3 ชิ้น มาพร้อมข้าวบาร์เลย์ โทโรโระ และซุปหางวัว",rev:"คนชอบว่าเป็นมื้อลิ้นวัวที่กินง่าย เร็ว ไม่ต้องต่อคิวนาน บางคนว่าแพงไปนิดเมื่อเทียบปริมาณ",tip:"เหมาะเป็นมื้อดึกวันแรกที่เหนื่อยจากเครื่องบิน",v:"กินง่าย",q:"Negishi Ueno Station"},
+{d:"d11",n:"Hamachan (อิซากายะซีฟู้ด)",a:"อุเอโนะ · ปากทาง Ameyoko",t:"ซีฟู้ด · เทมปุระ",w:"Izakaya",price:"~¥2,000–3,000",wait:"คนเยอะช่วงหัวค่ำ",hrs:"",order:"ซาชิมิรวม เทมปุระชิ้นละราว ¥100–300 (เติมไชเท้าขูดได้ไม่อั้น) อูนิสด ¥700",rev:"รีวิวพูดถึงความสด ราคาถูก บรรยากาศคึกคักแบบอิซากายะ",tip:"สั่งเทมปุระทีละน้อยด้วยใบสั่ง ร้านเสิร์ฟร้อนๆ ทีละชิ้น",v:"คุ้ม",q:"Hamachan Ueno"},
+{d:"d12",n:"Miura Misaki Port",a:"อุเอโนะ · ฝั่ง Shinobazu",t:"ซูชิสายพาน",w:"Conveyor belt sushi",price:"~¥2,000–3,000",wait:"มีคิวเกือบทั้งวัน",hrs:"",order:"กุงกันหน้าล้น โดยเฉพาะทูน่าขูด (นากะโอจิ) จานเริ่มราว ¥100",rev:"ถูกยกให้เป็นซูชิสายพานที่ดีที่สุดในแถบสถานีอุเอโนะ ปลาสด หน้าใหญ่ ราคาย่อมเยา ของเด็ดบางเมนูหมดเร็วตอนดึก",tip:"ออกทาง Shinobazu Exit ข้ามไปฝั่ง Ameyoko",v:"คุ้มรอ",q:"Miura Misaki Port Ueno"},
+{d:"d13",n:"Taishoen (ร้านหลัก)",a:"อุเอโนะ · ใกล้ Okachimachi",t:"ยากินิกุ วากิว",w:"Yakiniku",price:"มื้อเย็น ~¥7,500",wait:"ควรจอง",hrs:"11:00–22:00 (สั่งรอบสุดท้าย 21:30)",order:"เนื้อวากิวคัดพิเศษ ลิ้นวัวหั่นหนา ยุกเกะ",rev:"รีวิวปี 2026 ชมว่าวากิวนุ่มละลาย พนักงานใส่ใจ คุ้มราคา ร้านก่อตั้งปี 1963",tip:"<b>แผนเดิมไปถึง 21:00 แต่สั่งรอบสุดท้าย 21:30</b> ควรจองโต๊ะล่วงหน้า หรือไปสาขาหน้าสถานีอุเอโนะ (เดิน 1 นาที) ร้านแจ้งที่นั่งว่างแบบเรียลไทม์ใน Instagram",v:"ไฮไลต์",q:"Ueno Taishoen Honten"},
+{d:"d13",n:"Kiwamiya (แฮมเบิร์กย่างเอง)",a:"ในสถานีโตเกียว · Gransta Yaekita 1F",t:"แฮมเบิร์กสเต๊ก",w:"Hamburg steak",price:"~¥2,000–3,000",wait:"45–70 นาที",hrs:"11:00–21:00 · จองไม่ได้",order:"แฮมเบิร์กเนื้อแบบแรร์ ย่างต่อเองบนหินร้อนจนสุกตามชอบ",rev:"คนรอคิวนานแต่ยังกลับไปซ้ำ จุดเด่นคือได้ย่างเองตามความสุกที่ชอบ",tip:"ทางเลือกตอนคืนรถที่สถานีโตเกียววันที่ 13 ถ้าไม่อยากไปอุเอโนะดึก",v:"ทางเลือก",q:"Kiwamiya Tokyo Station"},
+{d:"d14",n:"China Town โยโกฮาม่า",a:"Motomachi-Chukagai",t:"อาหารจีน · สตรีทฟู้ด",w:"Yokohama Chinatown",price:"~¥1,500–3,000",wait:"แล้วแต่ร้าน",hrs:"",order:"ซาลาเปาหมูทอด (ชิ้นใหญ่) เสี่ยวหลงเปา ข้าวผัด",rev:"เดินกินทีละอย่างได้หลายร้าน ไม่ต้องนั่งร้านเดียว",tip:"วันจันทร์คนน้อยกว่าเสาร์-อาทิตย์",v:"เดินกิน",q:"Yokohama Chinatown"},
+{d:"d15",n:"Maguro Bito (ซูชิยืนกิน)",a:"อาซากุสะ · ใกล้ Kaminarimon",t:"ซูชิทูน่า",w:"Kaisendon|Donburi",price:"~¥2,000–4,000",wait:"รอบ่ายคนเยอะ",hrs:"",order:"ชูโทโระ ทูน่า และปลาตามฤดูกาล สั่งทีละคำ",rev:"บาร์ซูชิแบบยืนกิน ปลาสด เชฟเป็นกันเอง ราคาสมเหตุสมผล",tip:"เหมาะกินเร็วๆ ก่อนไปฮาราจูกุ",v:"คุ้ม",q:"Maguro Bito Kaminarimon"},
+{d:"d15",n:"Tsunahachi สาขา Takashimaya",a:"ชินจูกุ · New South Exit 2 นาที",t:"เทมปุระ",w:"Tempura",price:"มื้อเย็น ~¥4,000–5,000",wait:"มักรอไม่นาน",hrs:"อ.–พฤ., อา. 11:00–22:00 (สั่งรอบสุดท้าย 21:00)",order:"เซ็ตเทมปุระกุ้ง ปลาไหลทะเล ผัก ปิดท้ายด้วยข้าวเทมปุระหรือชาซึเกะ",rev:"ร้านเก่าแก่กว่า 100 ปี ทอดสดๆ ทีละชิ้น ราคาเข้าถึงได้เมื่อเทียบคุณภาพ",tip:"วันที่ 15 เป็นวันอังคาร สั่งรอบสุดท้าย 21:00 ไปถึงราว 20:00 ตามแผนกำลังดี",v:"ไฮไลต์",q:"Tsunahachi Shinjuku Takashimaya"},
+{d:"d15",n:"Udon Shin",a:"ระหว่างชินจูกุกับโยโยงิ",t:"อุด้งทำมือ",w:"Udon",price:"~¥1,500–2,500",wait:"1 ชม.+ ใช้บัตรคิว",hrs:"บัตรคิวเริ่มแจกตั้งแต่เช้า",order:"อุด้งคาโบนาร่า (ชีส เนย ไข่ดิบ เทมปุระเบคอนแผ่นใหญ่)",rev:"ติดอันดับร้านอุด้งดีที่สุดในโตเกียวมาตลอด เส้นนุ่มเด้งทำสดทุกวัน แต่คิวยาวมากเพราะดังในโซเชียล",tip:"ถ้าจะไปต้องไปรับบัตรคิวตอนเช้าแล้วค่อยกลับมา มื้อเย็นวันที่ 15 น่าจะไม่ทัน",v:"คิวยาว",q:"Udon Shin Yoyogi"},
+{d:"d15",n:"Cafe Aaliya",a:"ชินจูกุ 3-chome · ตรงข้าม Isetan",t:"คาเฟ่เฟรนช์โทสต์",w:"French toast",price:"~¥1,000–1,500",wait:"มีคิวแม้วันธรรมดา",hrs:"",order:"เฟรนช์โทสต์ + ไอศกรีมวานิลลาหรือเมเปิล กับกาแฟไซฟอน",rev:"คนรีวิวว่าเป็นเฟรนช์โทสต์ที่นุ่มฉ่ำที่สุดเท่าที่เคยกิน ร้านใต้ดินบรรยากาศคาเฟ่ยุคโชวะ",tip:"แวะเป็นของหวานตอนเดินช้อป Isetan",v:"ของหวาน",q:"Cafe Aaliya Shinjuku"},
+{d:"d15",n:"HARBS",a:"หลายสาขา · ใกล้สุดคือ Lumine EST ชินจูกุ",t:"เค้ก",w:"Mille crêpe|Cake",price:"~¥1,000–1,500 ต่อชิ้น",wait:"สาขาดังคิวยาว",hrs:"",order:"มิลล์เครปผลไม้สดครีมสด (ซิกเนเจอร์) เค้กมาร็อง",rev:"ครีมเบาไม่หวานจัด ผลไม้แน่น แต่ราคาสูงและบางสาขาบริการช้า",tip:"ไม่อยากรอให้ซื้อกลับไปกินที่โรงแรม",v:"ของหวาน",q:"HARBS Lumine EST Shinjuku"},
+{d:"d16",n:"Tsukiji Unitora",a:"ตลาดนอกซึกิจิ",t:"ดงบุริไข่หอยเม่น",w:"Tsukiji fish market",price:"~¥5,000–10,000",wait:"รับบัตรคิว แล้วร้านบอกเวลากลับมา",hrs:"เปิด 07:00",order:"อูนิดงหน้าล้น (โคโบเระ) หรือชุดเทียบอูนิหลายแหล่ง",rev:"คนประทับใจอูนิล้นชาม สดหวาน แต่ราคาสูง คิวเช้าเริ่มยาวตั้งแต่ราว 9:30",tip:"ไปให้ถึงก่อน 9:00 รับบัตรคิวแล้วเดินเล่นตลาดระหว่างรอได้",v:"แพงแต่คุ้ม",q:"Tsukiji Unitora Nakadori"},
+{d:"d16",n:"Gyukatsu Motomura",a:"อุเอโนะ (มีสาขาอาซากุสะใกล้โรงแรม)",t:"เนื้อชุบทอด",w:"Gyukatsu|Gyū-katsu",price:"~¥1,500–2,500",wait:"40–60 นาที",hrs:"",order:"กิวคัตสึ 1.5 ชิ้น จี่ต่อบนเตาหินร้อนส่วนตัว กินกับวาซาบิโชยุ",rev:"เนื้อนุ่ม กรอบนอก ไม่เลี่ยน ราคาสมเหตุสมผล แต่ร้านเล็กและคิวยาว",tip:"สาขาอาซากุสะ (แถว Kaminarimon) รีวิวปี 2026 บอกว่ารอน้อยกว่า และเดินจากโรงแรมคืนวันที่ 15 ได้",v:"คุ้มรอ",q:"Gyukatsu Motomura Ueno"},
+{d:"d16",n:"Izuei (ร้านหลัก)",a:"อุเอโนะ · ริมบ่อ Shinobazu",t:"ข้าวหน้าปลาไหล",w:"Kabayaki|Unadon",price:"มื้อเที่ยง ~¥4,000",wait:"รออาหาร ~15–20 นาที",hrs:"11:00–21:00",order:"อุนะจู (ข้าวหน้าปลาไหลในกล่อง) ขนาดกลาง",rev:"ร้านเก่าแก่หลายร้อยปี บริการดี วิวสวนอุเอโนะ แต่หลายคนว่าราคาสูงเกินรสชาติ",tip:"เป็นทางเลือกแทน Gyukatsu ถ้าอยากนั่งสบายไม่ต่อคิว",v:"ทางเลือก",q:"Izuei Honten Ueno"},
+{d:"x",n:"Ponta Honke",a:"อุเอโนะ-ฮิโรโคจิ",t:"ทงคัตสึต้นตำรับ",w:"Tonkatsu",price:"มื้อเที่ยง ~¥3,000",wait:"ปานกลาง",hrs:"ปิดวันจันทร์",order:"ทงคัตสึสันนอกแบบดั้งเดิม แป้งบางเบา",rev:"ร้านตั้งแต่ปี 1905 ได้ Bib Gourmand ของมิชลิน เน้นเนื้อไม่ติดมัน เบากว่าทงคัตสึทั่วไป",tip:"ใกล้ที่พักวันที่ 11 และ 12–14 ใช้แทนมื้อไหนก็ได้ ยกเว้นวันจันทร์",v:"มิชลิน",q:"Ponta Honke"},
+{d:"x",n:"Hitsumabushi Bincho",a:"Marunouchi Building 6F · สถานีโตเกียว",t:"ปลาไหลแบบนาโกย่า",w:"Hitsumabushi|Kabayaki",price:"~¥5,500–6,500",wait:"จองได้",hrs:"เสาร์-อาทิตย์ มื้อเย็น 17:00–21:00",order:"ฮิทสึมาบุชิ กินได้ 3 แบบ (เปล่า ใส่เครื่อง ราดน้ำซุป)",rev:"ปลาไหลย่างถ่านกรอบผิว ไม่มัน ที่นั่งไม่แออัด",tip:"ทางเลือกหลังคืนรถวันที่ 13 ถ้ายังไม่ได้กินปลาไหล",v:"จองได้",q:"Hitsumabushi Bincho Marunouchi"},
+{d:"x",n:"Tonkatsu Hajime",a:"นิฮงบาชิ · Mitsukoshimae",t:"คัตสึด้ง",w:"Katsudon",price:"~¥1,500–2,000",wait:"30–40 นาที",hrs:"ร้านหลักปิดวันจันทร์",order:"คัตสึด้งไข่ข้นแยกเสิร์ฟ ให้หมูยังกรอบ",rev:"หมูหนานุ่ม ราคาคุ้ม เคาน์เตอร์ 12 ที่ คิวเดินเร็ว",tip:"ไม่อยู่ในเส้นทาง ใช้ได้ถ้าว่างแถวสถานีโตเกียว",v:"นอกเส้นทาง",q:"Nihonbashi Tonkatsu Hajime"},
+{d:"x",n:"Sushi no Midori",a:"อาคาซากะ Biz Tower 2F",t:"ซูชิราคาดี",w:"Sushi",price:"~¥3,000–5,000",wait:"30 นาที–1 ชม.+",hrs:"กดบัตรคิวที่หน้าร้าน",order:"ชุดซูชิรวมพิเศษ",rev:"คุณภาพเกินราคา ปลาสด ข้าวปรุงดี แต่คิวยาวโดยเฉพาะมื้อเย็น",tip:"ไม่อยู่ในเส้นทาง อาคาซากะอยู่ใกล้คามิยะโจ (วันที่ 13) ถ้าอยากเปลี่ยนมื้อ",v:"นอกเส้นทาง",q:"Sushi no Midori Akasaka"},
+{d:"x",n:"Mutekiya",a:"อิเคะบุคุโระ",t:"ราเมงทงคตสึโชยุ",w:"Tonkotsu ramen|Ramen",price:"~¥1,200–1,500",wait:"40–90 นาที",hrs:"เปิดถึงดึกมาก",order:"นิคุทามะราเมง (หมูชาชูหนา ไข่ ผักกะหล่ำ)",rev:"น้ำซุปเข้มข้น ชาชูนุ่ม คนยกให้เป็นราเมงที่ดีที่สุดในโตเกียว แต่ต้องอยู่ในแถวครบทุกคน",tip:"ไม่อยู่ในเส้นทาง ต้องนั่ง JR ไปอิเคะบุคุโระเพิ่ม",v:"นอกเส้นทาง",q:"Mutekiya Ikebukuro"}
+];
+
+let foodF="all";
+const DAYC=Object.fromEntries(DAYS.map(d=>[d.id,d.c]));
+function foodView(){
+const list=FOOD.filter(f=>foodF==="all"||f.d===foodF);
+const chip=(k,l)=>`<button class="chip" data-f="${k}" aria-pressed="${foodF===k}">${l}</button>`;
+return `<div class="pg"><h2>ร้านอาหารแนะนำ</h2><p class="sub">สรุปจากรีวิวและข้อมูลร้านล่าสุด (ถึงปี 2026) เฉพาะร้านในลิสต์ของเรา เรียงตามวันในแผน</p>
+<div class="chips">${chip("all","ทั้งหมด")}${DAYS.map(d=>chip(d.id,`${d.d} ธ.ค. ${d.l}`)).join("")}${chip("x","นอกเส้นทาง")}</div>
+${list.length?list.map(f=>{const c=f.d==="x"?"#8a8f98":DAYC[f.d];const dd=DAYS.find(x=>x.id===f.d);
+return `<article class="fd" style="--c:${c}">${wimg2(f.w)}<h3>${f.n}<span class="vt">${f.v}</span></h3><p class="sub2">${f.a} · ${f.t}</p>
+${dd?`<a class="dayln" href="#${dd.id}">อยู่ในแผนวันที่ ${dd.d} ธ.ค. ›</a>`:""}
+<div class="meta"><span>${f.price}/คน</span><span>${f.wait}</span>${f.hrs?`<span>${f.hrs}</span>`:""}</div>
+<dl><dt>สั่งอะไร</dt><dd>${f.order}</dd><dt>รีวิวว่า</dt><dd>${f.rev}</dd><dt>ทริค</dt><dd>${f.tip}</dd></dl>
+<div class="go"><a class="map" href="${maps(f.q)}" target="_blank" rel="noopener">${I.pin}แผนที่</a></div></article>`}).join(""):`<p class="unv">วันนี้ไม่มีร้านในลิสต์ ลองดูร้านนอกเส้นทาง</p>`}
+<p class="unv">ร้านในลิสต์ที่ยังหารีวิวปี 2026 ที่เชื่อถือได้ไม่เจอ: Ramen Hayashida (อาซากุสะ), Asakusa Ushimitsu, Hakata Kanefuku Fukutake, Toyosu Senkyaku Banrai (มีสาขา Unitora อยู่ชั้น 1), HIBI HARE BARE, Inariya Ramen, Sukiyaki Ibuki · ราคาเป็นค่าประมาณต่อคน เวลาเปิดปิดอาจเปลี่ยน เช็กใน Google Maps ก่อนไป · รูปเป็นภาพตัวอย่างเมนูจาก Wikipedia ไม่ใช่รูปจากร้าน</p>
+<p class="fsrc">แหล่งข้อมูล: Gurunavi, Tabelog, Time Out Tokyo, The Infatuation, Wanderlog (สรุปรีวิว Google), Savor Japan, LIVE JAPAN, Japankuru, Daniel Food Diary, trvlogue, Magical Trip</p></div>`;
+}
+const wimg2=w=>`<figure class="ph" data-w="${esc(w)}" hidden><a target="_blank" rel="noopener" title="ภาพตัวอย่างจาก Wikipedia"><img alt="" decoding="async"></a><span>ตัวอย่าง</span></figure>`;
 function render(){
 const h=(location.hash||"#"+lastDay).slice(1);
 const d=DAYS.find(x=>x.id===h);
-const id=d?h:(["budget","tips","routes"].includes(h)?h:lastDay);
+const id=d?h:(["budget","tips","routes","food"].includes(h)?h:lastDay);
 if(d)lastDay=id;
 const dd=d||(id.startsWith("d")?DAYS.find(x=>x.id===id):null);
-$("#view").innerHTML=dd?dayView(dd):id==="budget"?budView():id==="routes"?routesView():tipsView();
+$("#view").innerHTML=dd?dayView(dd):id==="budget"?budView():id==="routes"?routesView():id==="food"?foodView():tipsView();
 const t=dd?"plan":id;
 document.querySelectorAll("#tabs a").forEach(a=>{a.toggleAttribute("aria-current",a.dataset.t===t);if(a.dataset.t==="plan")a.href="#"+lastDay});
 $("#days").hidden=t!=="plan";
@@ -468,6 +528,7 @@ document.querySelectorAll(".dc").forEach(a=>{const on=a.dataset.id===id;a.toggle
 if(id==="budget")bindBud();
 if(dd)loadImgs();
 if(id==="routes")drawRoutes();
+if(id==="food"){loadImgs();document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{foodF=b.dataset.f;render()})}
 }
 function bindBud(){
 document.querySelectorAll(".split button").forEach(bt=>bt.onclick=()=>{const g=bt.dataset.g;st.div=st.div||{};st.div[g]=Math.min(10,Math.max(1,dv(g)+Number(bt.dataset.d)));save();render()});
